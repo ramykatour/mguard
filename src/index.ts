@@ -1,0 +1,15 @@
+export { runCheck, collectFiles, DEFAULT_OPTIONS } from './check';
+export type { Options, Report, Finding } from './check';
+export { renderText, renderJson } from './report';
+export { tokenize, splitStatements, parseAlterTable, parseColumnDef } from './parse';
+export type { ColumnDef, Op, AlterClause, AlterStatement, TableRef } from './parse';
+export { parseStatement, statementTables } from './statements';
+export type { ParsedStatement } from './statements';
+export { classifyOp, classifyAlter } from './classify';
+export type { ClassifyContext, AlterClassification } from './classify';
+export { parseVersion, versionLabel } from './version';
+export { estimateDuration, formatBytes, formatDuration, formatRows } from './estimate';
+export { connect, parseTarget, redactUrl } from './inspect';
+export type { Target } from './inspect';
+export type { Algorithm, Caps, Level, Support, TableModel, ColumnModel } from './types';
+export { VERSION, TOOL_NAME } from './version-info';

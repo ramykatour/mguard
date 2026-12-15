@@ -1,0 +1,52 @@
+{
+  "name": "mguard",
+  "version": "0.1.0",
+  "description": "Know before you ALTER: which SQL migrations will lock your MySQL table, for how long, and what to run instead.",
+  "keywords": [
+    "mysql",
+    "migration",
+    "ddl",
+    "online-ddl",
+    "metadata-lock",
+    "gh-ost",
+    "pt-online-schema-change",
+    "ci"
+  ],
+  "license": "MIT",
+  "author": "Ramy Katour",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramykatour/mguard.git"
+  },
+  "homepage": "https://github.com/ramykatour/mguard#readme",
+  "bugs": {
+    "url": "https://github.com/ramykatour/mguard/issues"
+  },
+  "bin": {
+    "mguard": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:integration": "npm run build && MGUARD_TEST_URL=$MGUARD_TEST_URL node --test dist/test/integration.test.js",
+    "mguard": "node dist/src/cli.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "typescript": "^5.6.0"
+  }
+}
