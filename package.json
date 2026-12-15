@@ -1,5 +1,5 @@
 {
-  "name": "mguard",
+  "name": "mguard-cli",
   "version": "0.1.0",
   "description": "Know before you ALTER: which SQL migrations will lock your MySQL table, for how long, and what to run instead.",
   "keywords": [

@@ -5,7 +5,7 @@ MySQL tables, and tells you which statements will lock the table, for how long,
 and what to run instead.
 
 ```
-npx mguard check ./migrations --url mysql://app@db.internal:3306/shop
+npx mguard-cli check ./migrations --url mysql://app@db.internal:3306/shop
 ```
 
 ## The problem
@@ -35,7 +35,7 @@ ALTER TABLE users ADD COLUMN email_verified TINYINT(1) NOT NULL DEFAULT 0, ALGOR
 ```
 
 ```
-$ mguard check examples/green-to-red/001_before.sql --url mysql://root@127.0.0.1:3306/shop
+$ npx mguard-cli check examples/green-to-red/001_before.sql --url mysql://root@127.0.0.1:3307/shop
 
 examples/green-to-red/001_before.sql
   [1] line 2  ALTER TABLE users ADD COLUMN email_verified TINYINT(1) NOT NULL DEFAULT 0, ALGORITHM=INPLACE
@@ -54,7 +54,7 @@ exit 1 — this migration set is not safe to run as written
 Remove the clause and the same change is free:
 
 ```
-$ mguard check examples/green-to-red/002_after.sql --url mysql://root@127.0.0.1:3306/shop
+$ npx mguard-cli check examples/green-to-red/002_after.sql --url mysql://root@127.0.0.1:3307/shop
 
 examples/green-to-red/002_after.sql
   [1] line 2  ALTER TABLE users ADD COLUMN email_verified TINYINT(1) NOT NULL DEFAULT 0
@@ -83,7 +83,7 @@ does work:
               or with an online schema change tool:
                 pt-online-schema-change \
                   --alter "MODIFY COLUMN user_id BIGINT NOT NULL" \
-                  --host 127.0.0.1 --port 3306 --user app \
+                  --host 127.0.0.1 --port 3307 --user root \
                   --max-load Threads_running=30 --critical-load Threads_running=100 \
                   --chunk-time 0.5 --alter-foreign-keys-method auto \
                   --print --execute \
@@ -112,11 +112,12 @@ lock, and it is covered by an integration test.
 ## Install and run
 
 ```
-npx mguard check ./migrations --url mysql://user:pass@host:3306/database
+npx mguard-cli check ./migrations --url mysql://user:pass@host:3306/database
 ```
 
-The package ships compiled JavaScript, so `npx` runs it without a build step. It
-needs Node 18 or newer. There are no API keys, no telemetry and no network calls
+The package is called `mguard-cli`; it installs a command called `mguard`. It
+ships compiled JavaScript, so `npx` runs it without a build step. It needs Node
+18 or newer. There are no API keys, no telemetry and no network calls
 other than to the database you name.
 
 Useful flags:
@@ -138,7 +139,7 @@ could not run.
 ### In CI
 
 ```yaml
-- run: npx mguard check ./migrations --url "$DATABASE_URL" --fail-on danger
+- run: npx mguard-cli check ./migrations --url "$DATABASE_URL" --fail-on danger
 ```
 
 A red build here is cheaper than a frozen shop.
@@ -149,7 +150,7 @@ The same check, exposed as one tool so a coding agent can ask before it writes a
 migration. Same code, no rewrite:
 
 ```json
-{ "command": "npx", "args": ["mguard", "mcp"], "env": { "MGUARD_URL": "mysql://..." } }
+{ "command": "npx", "args": ["mguard-cli", "mcp"], "env": { "MGUARD_URL": "mysql://..." } }
 ```
 
 The tool is `check_migrations` and takes `path`, optional `url`, `format`
