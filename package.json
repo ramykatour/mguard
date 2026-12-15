@@ -1,6 +1,6 @@
 {
   "name": "mguard-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Know before you ALTER: which SQL migrations will lock your MySQL table, for how long, and what to run instead.",
   "keywords": [
     "mysql",
@@ -23,7 +23,8 @@
     "url": "https://github.com/ramykatour/mguard/issues"
   },
   "bin": {
-    "mguard": "dist/src/cli.js"
+    "mguard": "dist/src/cli.js",
+    "mguard-cli": "dist/src/cli.js"
   },
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -36,7 +37,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/src/cli.js', 0o755)\"",
     "prepublishOnly": "npm run build",
     "test": "npm run build && node --test dist/test/*.test.js",
     "test:integration": "npm run build && MGUARD_TEST_URL=$MGUARD_TEST_URL node --test dist/test/integration.test.js",
